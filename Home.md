@@ -6,8 +6,13 @@
 KaiListener.Initialize(); // necessary
 KaiListener.Connect();
 Kailistener.SendAuth(string moduleId, string moduleSecret); 
-// for now moduleId is ignored, only moduleSecret is sent
-// moduleSecret = yolo
+// sample moduleSecret value:
+// '{"moduleId":"1234", "foregroundProcess": ["chrome"], "capabilitiesPermission": ["gestureData"]}'
+// NOTE: moduleId must be same as sent moduleId, and must be a string
+
+// alternatively, there is an auth bypass for DEBUG and MOCK:
+// set moduleSecret == "yolo", registered module will have "chrome" as default foregroundProcess
+// gestureData as default capability   
 ```
 - On successful authentication `KaiListener.isAuthenticated()` will return true
 
