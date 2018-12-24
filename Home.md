@@ -12,7 +12,7 @@ Kailistener.SendAuth(string moduleId, string moduleSecret);
 - On successful authentication `KaiListener.isAuthenticated()` will return true
 
 ### Setting Capabilities
-- wait till module is authenticated, before sending capabilities
+- wait till module is authenticated, before setting capabilities
 
 ```csharp
 while(!KaiListener.isAuthenticated){ Thread.Sleep(500); }
@@ -22,3 +22,12 @@ KaiListener.SetCapabilities(KaiCapabilities capability);
 These are the types of delegate functions to be set:
 - Error Handler
 - Handler for Each type of data received
+
+Example:
+```csharp
+static void GestureHandler(Gesture gesture, AdditionalInfo info);
+// AdditionalInfo contains kaiId and foregroundProcess
+
+// Set the handler function
+KaiListener.Gesture = GestureHandler;
+```
